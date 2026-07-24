@@ -1,0 +1,146 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@theme {
+  --color-cyber-bg: #060a16;
+  --color-cyber-surface: #0d1426;
+  --color-cyber-surface-2: #131c33;
+  --color-cyber-border: #1f2a48;
+  --color-cyber-primary: #00d4ff;
+  --color-cyber-primary-dim: #0891b2;
+  --color-cyber-accent: #3b82f6;
+  --color-cyber-success: #10b981;
+  --color-cyber-warning: #f59e0b;
+  --color-cyber-danger: #ef4444;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    margin: 0;
+    font-family: 'Inter', system-ui, sans-serif;
+    background: #060a16;
+    color: #e2e8f0;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: rgba(0, 212, 255, 0.3);
+    color: #fff;
+  }
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0d1426;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #1f2a48;
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #2d3d6b;
+  }
+}
+
+@layer components {
+  .cyber-card {
+    background: linear-gradient(145deg, #0d1426 0%, #131c33 100%);
+    border: 1px solid #1f2a48;
+    border-radius: 16px;
+    transition: all 0.3s ease;
+  }
+  .cyber-card:hover {
+    border-color: rgba(0, 212, 255, 0.4);
+    box-shadow: 0 0 24px rgba(0, 212, 255, 0.08);
+  }
+  .cyber-glow {
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.15);
+  }
+  .cyber-input {
+    background: #0d1426;
+    border: 1px solid #1f2a48;
+    border-radius: 12px;
+    color: #e2e8f0;
+    transition: all 0.2s ease;
+  }
+  .cyber-input:focus {
+    outline: none;
+    border-color: #00d4ff;
+    box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.15);
+  }
+  .cyber-btn-primary {
+    background: linear-gradient(135deg, #00d4ff 0%, #3b82f6 100%);
+    color: #060a16;
+    font-weight: 600;
+    border-radius: 12px;
+    transition: all 0.2s ease;
+  }
+  .cyber-btn-primary:hover {
+    box-shadow: 0 0 24px rgba(0, 212, 255, 0.4);
+    transform: translateY(-1px);
+  }
+  .cyber-btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+  .cyber-btn-ghost {
+    background: transparent;
+    border: 1px solid #1f2a48;
+    color: #e2e8f0;
+    border-radius: 12px;
+    transition: all 0.2s ease;
+  }
+  .cyber-btn-ghost:hover {
+    border-color: #00d4ff;
+    background: rgba(0, 212, 255, 0.05);
+  }
+  .grid-bg {
+    background-image:
+      linear-gradient(rgba(0, 212, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 212, 255, 0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 12px rgba(0, 212, 255, 0.2); }
+  50% { box-shadow: 0 0 24px rgba(0, 212, 255, 0.4); }
+}
+@keyframes typing {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30% { transform: translateY(-6px); opacity: 1; }
+}
+.animate-fade-up {
+  animation: fadeInUp 0.4s ease-out both;
+}
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out both;
+}
+.animate-pulse-glow {
+  animation: pulseGlow 2s ease-in-out infinite;
+}
+.typing-dot {
+  animation: typing 1.2s infinite ease-in-out;
+}
